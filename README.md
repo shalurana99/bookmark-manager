@@ -21,3 +21,13 @@ The API allows users to organize bookmarks into folders, search bookmarks, filte
 ```bash
 git clone <YOUR_GITHUB_REPOSITORY_URL>
 cd bookmark-manager
+
+## Verification
+
+The project has been verified with:
+
+- PostgreSQL running through Docker Compose
+- Prisma database migrations
+- GraphQL API running successfully
+- 5 automated tests passing
+- TypeScript typecheck passing
