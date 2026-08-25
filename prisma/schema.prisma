@@ -1,0 +1,35 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Folder{
+  id String @id @default(uuid())
+  name String 
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  bookmarks Bookmark[]
+}
+
+model Bookmark{
+  id String @id @default(uuid())
+  title String
+  url String
+  folderId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+    tags String[] @default([])
+
+   folder Folder @relation(fields: [folderId], references: [id])
+}
